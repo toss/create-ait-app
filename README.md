@@ -31,7 +31,7 @@ npm run build   # 배포할 .ait 파일 만들기
 npm run deploy  # 배포
 ```
 
-Yarn이나 pnpm을 골랐다면 `npm run` 대신 그 패키지 매니저로 실행하세요. 앱 이름, 브랜드, 권한은 `apps-in-toss.config.ts`에서 바꿔요.
+Yarn이나 pnpm을 골랐다면 `npm run` 대신 그 패키지 매니저로 실행하세요. 앱 이름과 권한은 `apps-in-toss.config.ts`에서 바꿔요.
 
 만드는 도중 Apps in Toss 설정 단계가 실패해도 그때까지 만든 파일은 남아 있어요. 화면에 나오는 명령을 직접 실행하면 이어서 설정할 수 있어요.
 
