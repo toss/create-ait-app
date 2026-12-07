@@ -90,6 +90,14 @@ Dependabot은 매일 오전 9시(KST)에 create-vite 새 버전을 확인해요.
 
 Dependabot PR에서도 일반 PR과 같은 `.github/workflows/ci.yml`이 실행돼요. 모든 검사와 동적으로 찾은 정적 클라이언트 프리셋 및 TDS 스캐폴딩 테스트가 성공한 뒤에만 병합해 주세요.
 
+## web-framework 업데이트하기
+
+Dependabot은 매일 오전 9시(KST)에 `@apps-in-toss/web-framework` 새 버전을 확인하고 `version-pins/`를 업데이트하는 PR을 만들어요. 이 변경은 create-ait-app을 배포해야 사용자에게 반영돼요.
+
+그래서 `.github/workflows/dependabot-release.yml`이 이 PR에 create-ait-app 버전을 올리는 `chore: release v<version>` 커밋을 추가하고 CI를 실행해요. 안정 버전은 patch를 올리고, beta와 RC는 채널을 유지한 채 마지막 번호를 올려요. PR이 열려 있는 동안 `main`의 버전이 바뀌면 새 버전 기준으로 다시 올려요.
+
+CI가 성공한 뒤 PR을 병합하면 별도의 릴리스 작업 없이 바로 배포돼요.
+
 ## 풀 리퀘스트 보내기
 
 1. `main`에서 작업 브랜치를 만들어요.
