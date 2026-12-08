@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { bumpPackageJsonVersion, getNextVersion } from "../.github/scripts/bump-version.mjs";
 import { isMergedAfterTag } from "../.github/scripts/collect-release-notes.mjs";
 import { validateVersion } from "../.github/scripts/validate-version.mjs";
 
@@ -75,5 +76,38 @@ describe("release note range", () => {
   it("still excludes future merges when there is no previous tag", () => {
     expect(isMergedAfterTag("included", null, "HEAD", isAncestor)).toBe(true);
     expect(isMergedAfterTag("future", null, "HEAD", isAncestor)).toBe(false);
+  });
+});
+
+describe("automatic release version for web-framework updates", () => {
+  it("bumps the patch number of stable versions", () => {
+    expect(getNextVersion("0.2.13")).toBe("0.2.14");
+    expect(getNextVersion("1.9.99")).toBe("1.9.100");
+  });
+
+  it("stays on the prerelease channel instead of promoting to stable", () => {
+    expect(getNextVersion("1.0.0-beta.9")).toBe("1.0.0-beta.10");
+    expect(getNextVersion("1.0.0-rc.0")).toBe("1.0.0-rc.1");
+  });
+
+  it("produces versions the publish workflow accepts", () => {
+    for (const version of ["0.2.13", "1.0.0-beta.9", "1.0.0-rc.0"]) {
+      expect(() => validateVersion(getNextVersion(version), version)).not.toThrow();
+    }
+  });
+
+  it("rejects versions outside the release policy", () => {
+    for (const version of ["1.0.0-alpha.1", "1.0", "", undefined]) {
+      expect(() => getNextVersion(version)).toThrow("Cannot bump version");
+    }
+  });
+
+  it("changes only the package version and keeps the file formatting", () => {
+    const source = '{\n  "name": "x",\n  "version": "0.2.13",\n  "files": ["dist"]\n}\n';
+
+    expect(bumpPackageJsonVersion(source)).toEqual({
+      source: source.replace("0.2.13", "0.2.14"),
+      version: "0.2.14",
+    });
   });
 });
